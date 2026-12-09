@@ -158,6 +158,15 @@ export default function DriverDashboard() {
 
         {error && <ThemedText style={styles.error}>{error}</ThemedText>}
 
+        {tripId && (
+          <Pressable
+            style={[styles.button, styles.scanButton]}
+            onPress={() => router.push(`/(driver)/scan?tripId=${tripId}` as any)}
+          >
+            <ThemedText style={styles.buttonText}>Scan Student Pass</ThemedText>
+          </Pressable>
+        )}
+
         {!tripId ? (
           <Pressable
             style={[styles.button, !canStart && styles.disabled]}
@@ -186,6 +195,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   safeArea: { flex: 1, padding: 24, justifyContent: 'center', gap: 12 },
   button: { backgroundColor: '#16a34a', borderRadius: 8, padding: 16, alignItems: 'center', marginTop: 8 },
+  scanButton: { backgroundColor: '#2563eb' },
   endButton: { backgroundColor: '#dc2626' },
   disabled: { backgroundColor: '#9ca3af' },
   buttonText: { color: '#fff', fontWeight: '600' },

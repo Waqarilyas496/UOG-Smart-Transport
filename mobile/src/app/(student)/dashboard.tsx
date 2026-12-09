@@ -110,6 +110,10 @@ export default function StudentDashboard() {
         )}
         {error && <ThemedText style={styles.error}>{error}</ThemedText>}
 
+        <Pressable style={styles.passButton} onPress={() => router.push('/(student)/pass' as any)}>
+          <ThemedText style={styles.passButtonText}>My Transport Pass</ThemedText>
+        </Pressable>
+
         <View style={styles.mapBox}>
           <WebView
             ref={webRef}
@@ -134,4 +138,6 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, padding: 16, gap: 8 },
   mapBox: { flex: 1, borderRadius: 12, overflow: 'hidden', marginVertical: 8 },
   error: { color: '#dc2626' },
+  passButton: { backgroundColor: '#2563eb', borderRadius: 8, padding: 14, alignItems: 'center' },
+  passButtonText: { color: '#fff', fontWeight: '600' },
 });

@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://192.168.100.14:5194';
+const API_BASE_URL = 'http://10.59.20.190:5194';
 
 type ApiError = { message: string };
 
@@ -188,3 +188,39 @@ export function getDrivers(token: string): Promise<DriverItem[]> {
 export function getTrips(token: string): Promise<TripItem[]> {
   return request<TripItem[]>('/api/Trips', { headers: authHeaders(token) });
 }
+export type ScanResult = {
+  studentName: string;
+  rollNumber: string;
+  type: string;
+  scannedAt: string;
+  onBoard: number;
+  capacity: number;
+};
+
+export function scanPass(
+  token: string,
+  tripId: string,
+  passNumber: string,
+  type: 'Boarding' | 'Alighting'
+): Promise<ScanResult> {
+  return request<ScanResult>(`/api/trips/${tripId}/passengers/scan`, {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ passNumber, type }),
+  });
+}
+export type PassInfo = {
+  id: string;
+  passNumber: string;
+  studentName: string;
+  rollNumber: string;
+  routeName: string;
+  validFrom: string;
+  validUntil: string;
+  status: string;
+};
+
+export function getMyPass(token: string): Promise<PassInfo> {
+  return request<PassInfo>('/api/Passes/me', { headers: authHeaders(token) });
+}
+

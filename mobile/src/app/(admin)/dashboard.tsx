@@ -177,7 +177,7 @@ function StatCard({ label, value }: { label: string; value: number }) {
 function Row({ title, lines }: { title: string; lines: string[] }) {
   return (
     <View style={styles.row}>
-      <ThemedText type="defaultSemiBold">{title}</ThemedText>
+      <ThemedText type="smallBold">{title}</ThemedText>
       {lines.map((l, i) => (
         <ThemedText key={i} type="small">
           {l}

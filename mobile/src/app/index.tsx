@@ -33,7 +33,7 @@ export default function RoleSelectionScreen() {
           {roles.map((role) => (
             <Link key={role.label} href={role.href as any} asChild>
               <Pressable style={styles.roleCard}>
-                <ThemedText type="defaultSemiBold" style={styles.roleLabel}>
+                <ThemedText type="smallBold" style={styles.roleLabel}>
                   {role.label}
                 </ThemedText>
                 <ThemedText type="small">{role.description}</ThemedText>
