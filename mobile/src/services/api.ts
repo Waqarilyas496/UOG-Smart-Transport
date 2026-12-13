@@ -223,4 +223,55 @@ export type PassInfo = {
 export function getMyPass(token: string): Promise<PassInfo> {
   return request<PassInfo>('/api/Passes/me', { headers: authHeaders(token) });
 }
+export type StudentItem = {
+  id: string;
+  fullName: string;
+  email: string;
+  rollNumber: string;
+  batch: string;
+  department: string;
+  semester: number;
+  routeId: string | null;
+  routeName: string | null;
+};
 
+export function getStudents(token: string): Promise<StudentItem[]> {
+  return request<StudentItem[]>('/api/Students', { headers: authHeaders(token) });
+}
+
+export function updateStudent(
+  token: string,
+  id: string,
+  body: { rollNumber: string; batch: string; department: string; semester: number; routeId: string | null }
+): Promise<void> {
+  return request<void>(`/api/Students/${id}`, {
+    method: 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify(body),
+  });
+}
+
+export function updateDriver(
+  token: string,
+  id: string,
+  body: { licenseNumber: string; assignedBusId: string | null }
+): Promise<void> {
+  return request<void>(`/api/Drivers/${id}`, {
+    method: 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify(body),
+  });
+}
+
+export function issuePass(
+  token: string,
+  studentId: string,
+  validFrom: string,
+  validUntil: string
+): Promise<PassInfo> {
+  return request<PassInfo>('/api/Passes', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ studentId, validFrom, validUntil }),
+  });
+}

@@ -87,6 +87,10 @@ export default function AdminDashboard() {
             <StatCard label="Active trips" value={activeTrips} />
           </View>
 
+          <Pressable style={styles.manage} onPress={() => router.push('/(admin)/manage' as any)}>
+            <ThemedText style={styles.manageText}>Manage students and drivers</ThemedText>
+          </Pressable>
+
           <View style={styles.tabs}>
             {TABS.map((t) => (
               <Pressable
@@ -200,6 +204,8 @@ const styles = StyleSheet.create({
     padding: 14,
     alignItems: 'center',
   },
+  manage: { backgroundColor: '#2563eb', borderRadius: 8, padding: 14, alignItems: 'center' },
+  manageText: { color: '#fff', fontWeight: '600' },
   tabs: { flexDirection: 'row', gap: 8, marginTop: 8 },
   tab: {
     flex: 1,
