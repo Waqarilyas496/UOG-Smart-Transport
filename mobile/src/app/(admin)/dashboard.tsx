@@ -90,6 +90,9 @@ export default function AdminDashboard() {
           <Pressable style={styles.manage} onPress={() => router.push('/(admin)/manage' as any)}>
             <ThemedText style={styles.manageText}>Manage students and drivers</ThemedText>
           </Pressable>
+          <Pressable style={styles.manage} onPress={() => router.push('/(admin)/setup' as any)}>
+            <ThemedText style={styles.manageText}>Add route or bus</ThemedText>
+          </Pressable>
 
           <View style={styles.tabs}>
             {TABS.map((t) => (

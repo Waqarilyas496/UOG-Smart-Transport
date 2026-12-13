@@ -275,3 +275,24 @@ export function issuePass(
     body: JSON.stringify({ studentId, validFrom, validUntil }),
   });
 }
+export function createBus(
+  token: string,
+  body: { busNumber: string; capacity: number; routeId: string | null }
+): Promise<BusItem> {
+  return request<BusItem>('/api/Buses', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ ...body, status: 'Active' }),
+  });
+}
+
+export function createRoute(
+  token: string,
+  body: { routeName: string; startPoint: string; endPoint: string }
+): Promise<RouteItem> {
+  return request<RouteItem>('/api/Routes', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ ...body, isActive: true }),
+  });
+}
