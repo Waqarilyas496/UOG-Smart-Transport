@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://10.59.20.190:5194';
+const API_BASE_URL = 'http://192.168.100.14:5194';
 
 type ApiError = { message: string };
 

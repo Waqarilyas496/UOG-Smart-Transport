@@ -9,6 +9,9 @@ import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/context/AuthContext';
 import { getLiveBus, LiveBus } from '@/services/api';
 
+// Loose typing on purpose: after the SDK 58 upgrade the WebView JSX types do not line up.
+const MapWebView = WebView as any;
+
 const POLL_MS = 5000;
 
 const MAP_HTML = `
@@ -46,7 +49,7 @@ const MAP_HTML = `
 export default function StudentDashboard() {
   const { user, signOut } = useAuth();
   const router = useRouter();
-  const webRef = useRef<WebView>(null);
+  const webRef = useRef<any>(null);
 
   const [mapReady, setMapReady] = useState(false);
   const [live, setLive] = useState<LiveBus | null>(null);
@@ -115,7 +118,7 @@ export default function StudentDashboard() {
         </Pressable>
 
         <View style={styles.mapBox}>
-          <WebView
+          <MapWebView
             ref={webRef}
             originWhitelist={['*']}
             source={{ html: MAP_HTML, baseUrl: 'https://uogtransport.app' }}
