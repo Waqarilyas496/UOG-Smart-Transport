@@ -27,6 +27,17 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request)
     {
+        // Staff accounts (admins, maintenance) are created by the university, never through public sign-up
+        if (request.Role != UserRole.Student && request.Role != UserRole.Driver)
+        {
+            return BadRequest(new { message = "Only Student and Driver accounts can register here. Staff accounts are created by the university." });
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Password) || request.Password.Length < 8)
+        {
+            return BadRequest(new { message = "Password must be at least 8 characters." });
+        }
+
         if (await _db.Users.AnyAsync(u => u.Email == request.Email))
         {
             return BadRequest(new { message = "Email is already registered." });
