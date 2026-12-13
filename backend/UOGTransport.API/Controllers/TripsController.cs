@@ -79,7 +79,7 @@ public class TripsController : ControllerBase
         return Ok(ToResponse(trip));
     }
 
-    // POST /api/trips/start - only Drivers can start their own trip
+    // POST /api/trips/start - only Drivers can start a trip, and only on their own assigned bus
     [HttpPost("start")]
     [Authorize(Roles = "Driver")]
     public async Task<ActionResult<TripResponse>> StartTrip(StartTripRequest request)
@@ -88,6 +88,16 @@ public class TripsController : ControllerBase
         if (driver == null)
         {
             return BadRequest(new { message = "Driver profile not found for this account." });
+        }
+
+        if (driver.AssignedBusId == null)
+        {
+            return BadRequest(new { message = "No bus is assigned to you yet. Ask the transport admin." });
+        }
+
+        if (request.BusId != driver.AssignedBusId)
+        {
+            return BadRequest(new { message = "You can only start a trip on the bus assigned to you." });
         }
 
         // Prevent starting a new trip while another is still active for this driver
@@ -99,16 +109,15 @@ public class TripsController : ControllerBase
             return BadRequest(new { message = "You already have an active trip. End it before starting a new one." });
         }
 
-        var busExists = await _db.Buses.AnyAsync(b => b.Id == request.BusId);
-        if (!busExists)
+        var bus = await _db.Buses.FirstOrDefaultAsync(b => b.Id == request.BusId);
+        if (bus == null)
         {
             return BadRequest(new { message = "Bus not found." });
         }
 
-        var routeExists = await _db.Routes.AnyAsync(r => r.Id == request.RouteId);
-        if (!routeExists)
+        if (bus.RouteId == null || request.RouteId != bus.RouteId)
         {
-            return BadRequest(new { message = "Route not found." });
+            return BadRequest(new { message = "The route does not match the route assigned to your bus." });
         }
 
         var trip = new Trip
