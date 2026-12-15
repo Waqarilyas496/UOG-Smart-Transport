@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://192.168.100.14:5194';
+const API_BASE_URL = 'http://10.144.111.190:5194';
 
 type ApiError = { message: string };
 
@@ -294,5 +294,77 @@ export function createRoute(
     method: 'POST',
     headers: authHeaders(token),
     body: JSON.stringify({ ...body, isActive: true }),
+  });
+}
+export type ComplaintItem = {
+  id: string;
+  studentName: string;
+  rollNumber: string;
+  type: string;
+  description: string;
+  status: string;
+  createdAt: string;
+};
+
+export type EmergencyItem = {
+  id: string;
+  reportedByName: string;
+  reportedByRole: string;
+  type: string;
+  description: string;
+  latitude: number | null;
+  longitude: number | null;
+  status: string;
+  busNumber: string | null;
+  createdAt: string;
+};
+
+export function createComplaint(
+  token: string,
+  body: { type: string; description: string }
+): Promise<ComplaintItem> {
+  return request<ComplaintItem>('/api/Complaints', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(body),
+  });
+}
+
+export function getMyComplaints(token: string): Promise<ComplaintItem[]> {
+  return request<ComplaintItem[]>('/api/Complaints/me', { headers: authHeaders(token) });
+}
+
+export function getAllComplaints(token: string): Promise<ComplaintItem[]> {
+  return request<ComplaintItem[]>('/api/Complaints', { headers: authHeaders(token) });
+}
+
+export function setComplaintStatus(token: string, id: string, status: string): Promise<void> {
+  return request<void>(`/api/Complaints/${id}/status`, {
+    method: 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify({ status }),
+  });
+}
+
+export function reportEmergency(
+  token: string,
+  body: { type: string; description: string; latitude?: number; longitude?: number }
+): Promise<EmergencyItem> {
+  return request<EmergencyItem>('/api/Emergency', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(body),
+  });
+}
+
+export function getEmergencies(token: string): Promise<EmergencyItem[]> {
+  return request<EmergencyItem[]>('/api/Emergency', { headers: authHeaders(token) });
+}
+
+export function setEmergencyStatus(token: string, id: string, status: string): Promise<void> {
+  return request<void>(`/api/Emergency/${id}/status`, {
+    method: 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify({ status }),
   });
 }

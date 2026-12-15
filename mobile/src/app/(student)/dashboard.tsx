@@ -116,6 +116,9 @@ export default function StudentDashboard() {
         <Pressable style={styles.passButton} onPress={() => router.push('/(student)/pass' as any)}>
           <ThemedText style={styles.passButtonText}>My Transport Pass</ThemedText>
         </Pressable>
+        <Pressable style={styles.passButton} onPress={() => router.push('/(student)/help' as any)}>
+          <ThemedText style={styles.passButtonText}>Complaints and emergency</ThemedText>
+        </Pressable>
 
         <View style={styles.mapBox}>
           <MapWebView

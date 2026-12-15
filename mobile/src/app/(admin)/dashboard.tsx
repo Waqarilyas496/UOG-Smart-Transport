@@ -87,6 +87,9 @@ export default function AdminDashboard() {
             <StatCard label="Active trips" value={activeTrips} />
           </View>
 
+          <Pressable style={styles.manage} onPress={() => router.push('/(admin)/reports' as any)}>
+            <ThemedText style={styles.manageText}>Complaints and emergencies</ThemedText>
+          </Pressable>
           <Pressable style={styles.manage} onPress={() => router.push('/(admin)/manage' as any)}>
             <ThemedText style={styles.manageText}>Manage students and drivers</ThemedText>
           </Pressable>
